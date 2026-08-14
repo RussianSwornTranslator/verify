@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Official Translation Verification Portal | Sworn Translator Nilan Jayasinghe</title>
+    <style>
+        :root {
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-main: #2c3e50;
+            --text-muted: #6c757d;
+            --border-color: #e2e8f0;
+            
+            --valid-green: #2e7d32;
+            --valid-bg: #e8f5e9;
+            --valid-border: #a5d6a7;
+            
+            --invalid-red: #c62828;
+            --invalid-bg: #ffebee;
+            --invalid-border: #ef9a9a;
+            
+            --primary-blue: #1b365d;
+            --accent-gold: #c5a059;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .header {
+            background-color: var(--primary-blue);
+            color: #ffffff;
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--accent-gold);
+        }
+
+        .header h1 {
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 13px;
+            color: #d0dbe5;
+        }
+
+        .content {
+            padding: 25px;
+        }
+
+        .status-box {
+            border-radius: 8px;
+            padding: 18px 20px;
+            margin-bottom: 25px;
+            text-align: center;
+            border: 1px solid transparent;
+        }
+
+        .status-box.valid {
+            background-color: var(--valid-bg);
+            color: var(--valid-green);
+            border-color: var(--valid-border);
+        }
+
+        .status-box.invalid {
+            background-color: var(--invalid-bg);
+            color: var(--invalid-red);
+            border-color: var(--invalid-border);
+        }
+
+        .status-icon {
+            font-size: 32px;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .status-title {
+            font-size: 18px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-desc {
+            font-size: 13px;
+            margin-top: 4px;
+            opacity: 0.9;
+        }
+
+        .meta-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+        }
+
+        .meta-table th, .meta-table td {
+            padding: 12px 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14px;
+        }
+
+        .meta-table th {
+            width: 40%;
+            background-color: #f8fafc;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+
+        .meta-table td {
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .search-box {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .search-box h3 {
+            font-size: 15px;
+            margin-bottom: 12px;
+            color: var(--primary-blue);
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-form input[type="text"] {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .search-form button {
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .search-form button:hover {
+            background-color: #0f2442;
+        }
+
+        .notice-card {
+            background-color: #fffbe0;
+            border: 1px solid #ffe58f;
+            padding: 12px 15px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #856404;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .footer {
+            background-color: #f8fafc;
+            border-top: 1px solid var(--border-color);
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .contact-card {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px dashed var(--border-color);
+            font-size: 13px;
+            color: var(--text-main);
+        }
+
+        .contact-card strong {
+            color: var(--primary-blue);
+        }
+
+        .contact-card a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .badge-code {
+            font-family: monospace;
+            background: #e2e8f0;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>OFFICIAL TRANSLATION VERIFICATION RECORD</h1>
+        <p>Nilan Jayasinghe — Sworn Translator (LK / RU / EN)</p>
+    </div>
+
+    <div class="content">
+        <!-- Display Container -->
+        <div id="result-container"></div>
+
+        <!-- Search Form -->
+        <div class="search-box">
+            <h3>Verify Document Code</h3>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">Enter the 10-character verification code printed on the translation seal.</p>
+            <form class="search-form" onsubmit="handleSearch(event)">
+                <input type="text" id="code-input" placeholder="e.g. ABC123XYZ4" required maxlength="10">
+                <button type="submit">Verify</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="notice-card">
+            <strong>Notice:</strong> If the hard copy details do not match this digital record exactly, the seal or signature has been tampered with.
+        </div>
+        <div class="contact-card">
+            <strong>Nilan Jayasinghe — Sworn Translator (LK / RU / EN)</strong><br>
+            Official Website: <a href="https://russiantranslator.lk" target="_blank">russiantranslator.lk</a><br>
+            Direct Support: <a href="mailto:info@russiantranslator.lk">info@russiantranslator.lk</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Hardcoded Database Entries
+    const records = {
+        "5QX14LKREK": {
+            status: "VALID",
+            code: "5QX14LKREK",
+            transDate: "14 August 2026",
+            docType: "CERTIFICATE",
+            lang: "Russian -> English",
+            docRef: "A No. 9788493",
+            name: "Galkina Iuliia Yurievna",
+            extraLabel: "Issued Date",
+            extraValue: "28 June 2003"
+        },
+        "JBN7Y1PBBD": {
+            status: "VALID",
+            code: "JBN7Y1PBBD",
+            transDate: "14 August 2026",
+            docType: "SUPPLEMENT TO THE DIPLOMA",
+            lang: "Russian -> English",
+            docRef: "AK 1203732",
+            name: "Galkina Iuliia Yurievna",
+            extraLabel: "Date of Birth",
+            extraValue: "31 August 1986"
+        },
+        "P79I5KPO4E": {
+            status: "VALID",
+            code: "P79I5KPO4E",
+            transDate: "16 August 2026",
+            docType: "AAAAAAA",
+            lang: "Russian -> English",
+            docRef: "BBBB",
+            name: "CCCC",
+            extraLabel: "Date of Birth",
+            extraValue: "DDDD"
+        },
+        "A39LTJ0WN6": {
+            status: "VALID",
+            code: "A39LTJ0WN6",
+            transDate: "17 August 2026",
+            docType: "EEEE",
+            lang: "Russian -> English",
+            docRef: "FFFF",
+            name: "GGGG",
+            extraLabel: "Date of Birth",
+            extraValue: "HHHH"
+        }
+    };
+
+    function getQueryCode() {
+        // 1. Check URL param ?code=5QX14LKREK or ?5QX14LKREK
+        const urlParams = new URLSearchParams(window.location.search);
+        let code = urlParams.get('code');
+        
+        if (!code && window.location.search) {
+            code = window.location.search.replace('?', '').split('&')[0];
+        }
+        
+        // 2. Check hash #5QX14LKREK
+        if (!code && window.location.hash) {
+            code = window.location.hash.replace('#', '');
+        }
+
+        // 3. Check path segment e.g. /verify/5QX14LKREK
+        if (!code) {
+            const pathParts = window.location.pathname.split('/').filter(p => p.length > 0);
+            const lastPart = pathParts[pathParts.length - 1];
+            if (lastPart && lastPart !== 'index.html' && lastPart !== 'verify') {
+                code = lastPart;
+            }
+        }
+
+        return code ? code.trim().toUpperCase() : '';
+    }
+
+    function renderVerification(code) {
+        const container = document.getElementById('result-container');
+        if (!code) {
+            container.innerHTML = '';
+            return;
+        }
+
+        const data = records[code];
+
+        if (data) {
+            container.innerHTML = `
+                <div class="status-box valid">
+                    <div class="status-icon">✓</div>
+                    <div class="status-title">VALID ORIGINAL DOCUMENT</div>
+                    <div class="status-desc">Official Translation Record Verified</div>
+                </div>
+
+                <table class="meta-table">
+                    <tr>
+                        <th>Status</th>
+                        <td><strong style="color: var(--valid-green);">${data.status}</strong></td>
+                    </tr>
+                    <tr>
+                        <th>Verification Code</th>
+                        <td><span class="badge-code">${data.code}</span></td>
+                    </tr>
+                    <tr>
+                        <th>Translation Issued Date</th>
+                        <td>${data.transDate}</td>
+                    </tr>
+                    <tr>
+                        <th>Document Type</th>
+                        <td>${data.docType}</td>
+                    </tr>
+                    <tr>
+                        <th>Original Language</th>
+                        <td>${data.lang}</td>
+                    </tr>
+                    <tr>
+                        <th>Document Ref No.</th>
+                        <td>${data.docRef}</td>
+                    </tr>
+                    <tr>
+                        <th>Name on Document</th>
+                        <td>${data.name}</td>
+                    </tr>
+                    <tr>
+                        <th>${data.extraLabel}</th>
+                        <td>${data.extraValue}</td>
+                    </tr>
+                </table>
+            `;
+        } else {
+            container.innerHTML = `
+                <div class="status-box invalid">
+                    <div class="status-icon">🚨</div>
+                    <div class="status-title">Invalid Verification Code</div>
+                    <div class="status-desc">The code <strong>${code}</strong> was not found in our record system.<br><strong>Possible fake or altered document.</strong></div>
+                </div>
+            `;
+        }
+    }
+
+    function handleSearch(e) {
+        e.preventDefault();
+        const inputVal = document.getElementById('code-input').value.trim().toUpperCase();
+        if (inputVal) {
+            window.location.hash = inputVal;
+            renderVerification(inputVal);
+        }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const currentCode = getQueryCode();
+        if (currentCode) {
+            document.getElementById('code-input').value = currentCode;
+            renderVerification(currentCode);
+        }
+    });
+
+    window.addEventListener('hashchange', () => {
+        const currentCode = getQueryCode();
+        if (currentCode) {
+            document.getElementById('code-input').value = currentCode;
+            renderVerification(currentCode);
+        }
+    });
+</script>
+
+</body>
+</html>
